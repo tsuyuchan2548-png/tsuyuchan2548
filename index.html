@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>หนูขอจีบพี่ด้ายม้ายย ♡</title>
+
+  <!-- Google Fonts: Prompt (primary) & Mali (playful small accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Prompt:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — Soft Minimalist Blush Pastel Palette
+       ============================================================ */
+    :root {
+      --bg-top: #fff8fa;
+      --bg-mid: #fdedf1;
+      --bg-bottom: #f7dde5;
+
+      --card-bg: #ffffff;
+      --card-border: rgba(240, 190, 205, 0.45);
+      --card-shadow: 0 20px 55px rgba(212, 108, 138, 0.14);
+
+      --pill-bg: #fcecf1;
+      --pill-text: #c25575;
+
+      --text-main: #4a3539;
+      --text-sub: #7f656a;
+
+      --primary-start: #ee6c93;
+      --primary-end: #d84370;
+      --primary-shadow: 0 10px 24px rgba(216, 67, 112, 0.28);
+
+      --secondary-bg: #f4ecef;
+      --secondary-text: #85636b;
+
+      --invite-bg: #fff2f6;
+      --invite-border: #f5d3de;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 12%, #fffcfe 0%, transparent 45%),
+        radial-gradient(circle at 82% 88%, #f8dce5 0%, transparent 50%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Calm Ambient Floating Hearts Layer */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-heart {
+      position: absolute;
+      bottom: -36px;
+      color: #ef9cb5;
+      opacity: 0;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.85) rotate(-8deg);
+        opacity: 0;
+      }
+      14% {
+        opacity: 0.24;
+      }
+      84% {
+        opacity: 0.18;
+      }
+      100% {
+        transform: translate3d(20px, -112dvh, 0) scale(1.08) rotate(14deg);
+        opacity: 0;
+      }
+    }
+
+    /* Celebration Heart Burst Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Main Centered Wrapper */
+    .page-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100dvh;
+      padding: 24px 0 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Minimalist Centered White Card */
+    .card {
+      width: calc(100% - 32px);
+      max-width: 500px;
+      background: var(--card-bg);
+      border-radius: 30px;
+      padding: clamp(28px, 6vw, 44px) clamp(20px, 5vw, 36px);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* State Transitions */
+    .state-view {
+      width: 100%;
+      transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .state-view.hidden {
+      display: none;
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    .state-view.fade-out {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .state-view.fade-in {
+      animation: cardFadeIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Top Pill Badge */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+
+    /* Inline SVG Mascot Containers */
+    .mascot-ask {
+      width: 152px;
+      height: 142px;
+      margin: 0 auto 14px;
+      animation: gentleBob 3.4s ease-in-out infinite;
+    }
+
+    .mascot-ask.is-shy {
+      animation: shyWiggle 0.48s ease;
+    }
+
+    .mascot-ask.is-shy .shy-blush {
+      opacity: 0.96;
+      transform: scale(1.12);
+    }
+
+    .shy-blush {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .mascot-success {
+      width: 172px;
+      height: 152px;
+      margin: 0 auto 10px;
+      animation: happyBounce 2.6s ease-in-out infinite;
+    }
+
+    .mascot-mini {
+      width: 86px;
+      height: 76px;
+      flex-shrink: 0;
+      animation: gentleBob 3.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% {
+        transform: translateY(0px) rotate(-0.8deg);
+      }
+      50% {
+        transform: translateY(-5px) rotate(0.8deg);
+      }
+    }
+
+    @keyframes happyBounce {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-6px) scale(1.03);
+      }
+    }
+
+    @keyframes shyWiggle {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-3px) rotate(-3deg);
+      }
+      55% {
+        transform: translateY(-2px) rotate(3deg);
+      }
+      80% {
+        transform: translateY(-1px) rotate(-1.5deg);
+      }
+    }
+
+    .sparkle-twinkle {
+      animation: twinkle 2.2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    .heart-float-svg {
+      animation: miniHeartFloat 2.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes miniHeartFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .love-label {
+      font-family: 'Mali', cursive;
+      font-weight: 600;
+      fill: #d85a81;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Typography */
+    .heading {
+      font-size: clamp(22px, 5.4vw, 27px);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--text-sub);
+    }
+
+    /* Runaway Button Arena */
+    .button-arena {
+      position: relative;
+      width: 100%;
+      min-height: 96px;
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .button-arena {
+        min-height: 112px;
+      }
+    }
+
+    @media (max-width: 359px) {
+      .button-arena {
+        flex-direction: column;
+        gap: 10px;
+        min-height: 132px;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Prompt', sans-serif;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      line-height: 1.2;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+      color: #ffffff;
+      font-size: clamp(14px, 3.8vw, 16px);
+      font-weight: 600;
+      padding: 13px 26px;
+      box-shadow: var(--primary-shadow);
+      z-index: 2;
+      transition:
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.2s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+      box-shadow: 0 12px 28px rgba(216, 67, 112, 0.34);
+    }
+
+    .btn-primary:active {
+      filter: brightness(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      font-weight: 500;
+      padding: 13px 22px;
+      z-index: 1;
+      touch-action: none;
+      transition:
+        left 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s ease,
+        background-color 0.2s ease;
+    }
+
+    .btn-secondary.is-dodging {
+      position: absolute;
+      margin: 0;
+    }
+
+    /* Teaser Message Below Arena */
+    .teaser-slot {
+      min-height: 30px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .teaser-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #c25575;
+      opacity: 0;
+      transform: translateY(5px) scale(0.96);
+      transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .teaser-text.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Success Card Mini Invite Highlight Box */
+    .invite-box {
+      margin-top: 22px;
+      background: var(--invite-bg);
+      border: 1px solid var(--invite-border);
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    @media (max-width: 390px) {
+      .invite-box {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+    }
+
+    .invite-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .invite-line-1 {
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .invite-line-2 {
+      font-size: clamp(13px, 3.4vw, 14.5px);
+      font-weight: 400;
+      color: #b85675;
+      line-height: 1.45;
+    }
+
+    /* Bottom Footer Caption Inside Success Card */
+    .footer-caption {
+      margin-top: 18px;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--text-sub);
+    }
+
+    /* Discreet Reset Link Below Card */
+    .reset-link {
+      margin-top: 16px;
+      background: transparent;
+      border: none;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: rgba(133, 99, 107, 0.72);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .reset-link:hover {
+      color: #c25575;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Ambient Floating Pastel Hearts -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- Celebration Hearts Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="page-wrapper">
+    <section class="card" id="mainCard" aria-live="polite">
+      <!-- ==================== STATE 1: ASK CARD ==================== -->
+      <div id="stateAsk" class="state-view">
+        <div class="pill-badge">คำถามเล็ก ๆ จากรุ่นน้อง</div>
+
+        <!-- SVG 1: Ask Bunny-Hood Mascot (~150x140) -->
+        <div class="mascot-ask" id="mascotAsk" aria-hidden="true">
+          <svg viewBox="0 0 160 148" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ground soft shadow -->
+            <ellipse cx="82" cy="136" rx="34" ry="7" fill="#f3d4de" opacity="0.7" />
+
+            <!-- Long floppy left bunny ear drooping softly -->
+            <path
+              d="M52 48 C34 40 24 62 28 84 C30 96 36 104 42 100 C49 95 49 74 58 60 Z"
+              fill="#f2b6c4"
+              stroke="#6d4747"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M48 56 C38 55 34 70 36 86 C37 92 40 94 42 90 C45 83 45 68 51 60 Z"
+              fill="#fff4f6"
+            />
+
+            <!-- Right bunny ear slightly tilted -->
+            <path
+              d="M108 48 C122 22 138 14 142 22 C146 31 134 52 118 64 Z"
+              fill="#f2b6c4"
+              stroke="#6d4747"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M113 50 C123 32 133 24 136 27 C138 32 129 48 119 57 Z"
+              fill="#fff4f6"
+            />
+
+            <!-- Soft bunny-hood outer head shape -->
+            <path
+              d="M44 74 C44 46 60 32 82 32 C104 32 120 46 120 74 C120 96 106 110 82 110 C58 110 44 96 44 74 Z"
+              fill="#f2b6c4"
+              stroke="#6d4747"
+              stroke-width="2.4"
+            />
+            <!-- Subtle inner hood shading -->
+            <path
+              d="M52 92 C60 106 104 106 112 92 C106 108 58 108 52 92 Z"
+              fill="#e49ab0"
+              opacity="0.55"
+            />
+
+            <!-- Body / cape -->
+            <path
+              d="M58 104 C56 120 62 132 82 132 C102 132 108 120 106 104 Z"
+              fill="#f2b6c4"
+              stroke="#6d4747"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <!-- Little cream collar bow -->
+            <circle cx="82" cy="109" r="3.6" fill="#fff4f6" stroke="#6d4747" stroke-width="1.8" />
+            <path d="M82 109 L75 117 M82 109 L89 117" stroke="#6d4747" stroke-width="1.8" stroke-linecap="round" />
+
+            <!-- Round ivory-white face -->
+            <ellipse
+              cx="82"
+              cy="75"
+              rx="30"
+              ry="26"
+              fill="#fffaf7"
+              stroke="#6d4747"
+              stroke-width="2.1"
+            />
+
+            <!-- Soft rosy blush cheeks -->
+            <g class="shy-blush">
+              <ellipse cx="62" cy="83" rx="7" ry="4.2" fill="#f7a8b8" opacity="0.72" />
+              <ellipse cx="102" cy="83" rx="7" ry="4.2" fill="#f7a8b8" opacity="0.72" />
+            </g>
+
+            <!-- Big shiny dark brown pleading eyes -->
+            <ellipse cx="69" cy="74" rx="4.6" ry="5.6" fill="#543636" />
+            <circle cx="67.5" cy="72" r="1.9" fill="#ffffff" />
+            <circle cx="70.6" cy="76" r="0.9" fill="#ffffff" opacity="0.9" />
+
+            <ellipse cx="95" cy="74" rx="4.6" ry="5.6" fill="#543636" />
+            <circle cx="93.5" cy="72" r="1.9" fill="#ffffff" />
+            <circle cx="96.6" cy="76" r="0.9" fill="#ffffff" opacity="0.9" />
+
+            <!-- Cute tiny peach/yellow oval nose -->
+            <ellipse cx="82" cy="80.5" rx="3.2" ry="2.2" fill="#f4c57a" />
+
+            <!-- Sweet shy smile -->
+            <path
+              d="M78 86 Q82 89.2 86 86"
+              stroke="#6d4747"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              fill="none"
+            />
+
+            <!-- Cute tiny cream bow near right ear -->
+            <g transform="translate(107, 46) rotate(18)">
+              <path d="M0 0 C-7 -6 -10 2 -6 5 C-3 7 -1 2 0 0 Z" fill="#fff4f6" stroke="#6d4747" stroke-width="1.7" />
+              <path d="M0 0 C7 -6 10 2 6 5 C3 7 1 2 0 0 Z" fill="#fff4f6" stroke="#6d4747" stroke-width="1.7" />
+              <circle cx="0" cy="0.5" r="2.2" fill="#f7a8b8" stroke="#6d4747" stroke-width="1.4" />
+            </g>
+
+            <!-- Shy paw raised gently near cheek/chin -->
+            <ellipse
+              cx="94"
+              cy="97"
+              rx="8.5"
+              ry="7"
+              transform="rotate(-18 94 97)"
+              fill="#fffaf7"
+              stroke="#6d4747"
+              stroke-width="2.1"
+            />
+
+            <!-- Small floating pink heart beside ear -->
+            <path
+              class="heart-float-svg"
+              d="M132 76 C132 71.8 126.5 70.6 125 73.8 C123.5 70.6 118 71.8 118 76 C118 80.5 125 84.5 125 84.5 C125 84.5 132 80.5 132 76 Z"
+              fill="#f28eab"
+            />
+          </svg>
+        </div>
+
+        <h1 class="heading">หนูขอจีบพี่ด้ายม้ายย ♡</h1>
+
+        <p class="subtitle">
+          ไม่ได้อยากรีบร้อน แต่อยากค่อย ๆ ทำความรู้จักพี่ให้มากขึ้น<br />
+          ถ้าพี่โอเค หนูจะตั้งใจทำให้ทุกวันมีรอยยิ้มนะ
+        </p>
+
+        <!-- Interactive Runaway Button Arena -->
+        <div class="button-arena" id="buttonArena">
+          <button type="button" id="btnYes" class="btn btn-primary">
+            ให้จีบ ให้จีบกะดะะ
+          </button>
+          <button type="button" id="btnNo" class="btn btn-secondary">
+            ไม่ให้จีบ
+          </button>
+        </div>
+
+        <!-- Animated Teaser Caption -->
+        <div class="teaser-slot">
+          <p id="teaserText" class="teaser-text" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- ==================== STATE 2: SUCCESS CARD ==================== -->
+      <div id="stateSuccess" class="state-view hidden">
+        <div class="pill-badge">ดีใจที่สุดเลย</div>
+
+        <!-- SVG 2: Success Bunny-Hood Mascot (~170x150) with curved 'love' label -->
+        <div class="mascot-success" aria-hidden="true">
+          <svg viewBox="0 0 180 158" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <path id="loveArcPath" d="M 52 38 Q 90 12 128 38" />
+            </defs>
+
+            <!-- Delicate curved 'love' script arching above ears -->
+            <text class="love-label">
+              <textPath href="#loveArcPath" startOffset="50%" text-anchor="middle">love</textPath>
+            </text>
+
+            <!-- Soft ground shadow -->
+            <ellipse cx="90" cy="146" rx="38" ry="7" fill="#f3d4de" opacity="0.72" />
+
+            <!-- Floating pink hearts & sparkles -->
+            <path
+              class="heart-float-svg"
+              d="M36 62 C36 57.5 30.2 56.2 28.5 59.5 C26.8 56.2 21 57.5 21 62 C21 66.8 28.5 71 28.5 71 C28.5 71 36 66.8 36 62 Z"
+              fill="#f184a5"
+            />
+            <path
+              class="heart-float-svg"
+              style="animation-delay: 0.7s"
+              d="M159 58 C159 54 154 52.8 152.5 55.6 C151 52.8 146 54 146 58 C146 62.2 152.5 66 152.5 66 C152.5 66 159 62.2 159 58 Z"
+              fill="#f5a0ba"
+            />
+            <path
+              class="sparkle-twinkle"
+              d="M44 96 L46 90 L48 96 L54 98 L48 100 L46 106 L44 100 L38 98 Z"
+              fill="#f4c57a"
+            />
+            <path
+              class="sparkle-twinkle"
+              style="animation-delay: 0.9s"
+              d="M142 94 L144 88 L146 94 L152 96 L146 98 L144 104 L142 98 L136 96 Z"
+              fill="#f4c57a"
+            />
+
+            <!-- Left happy bunny ear -->
+            <path
+              d="M64 58 C46 34 32 32 34 44 C36 56 48 68 62 72 Z"
+              fill="#f2b6c4"
+              stroke="#6d4747"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <path d="M58 60 C46 44 39 42 40 48 C41 55 50 64 58 66 Z" fill="#fff4f6" />
+
+            <!-- Right happy bunny ear -->
+            <path
+              d="M116 58 C134 34 148 32 146 44 C144 56 132 68 118 72 Z"
+              fill="#f2b6c4"
+              stroke="#6d4747"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <path d="M122 60 C134 44 141 42 140 48 C139 55 130 64 122 66 Z" fill="#fff4f6" />
+
+            <!-- Raised cheering paws -->
+            <ellipse
+              cx="53"
+              cy="104"
+              rx="9"
+              ry="12"
+              transform="rotate(-32 53 104)"
+              fill="#fffaf7"
+              stroke="#6d4747"
+              stroke-width="2.2"
+            />
+            <ellipse
+              cx="127"
+              cy="104"
+              rx="9"
+              ry="12"
+              transform="rotate(32 127 104)"
+              fill="#fffaf7"
+              stroke="#6d4747"
+              stroke-width="2.2"
+            />
+
+            <!-- Hood head -->
+            <path
+              d="M52 84 C52 56 68 42 90 42 C112 42 128 56 128 84 C128 106 114 120 90 120 C66 120 52 106 52 84 Z"
+              fill="#f2b6c4"
+              stroke="#6d4747"
+              stroke-width="2.4"
+            />
+            <path
+              d="M60 102 C68 116 112 116 120 102 C114 118 66 118 60 102 Z"
+              fill="#e49ab0"
+              opacity="0.55"
+            />
+
+            <!-- Body -->
+            <path
+              d="M66 114 C64 130 70 142 90 142 C110 142 116 130 114 114 Z"
+              fill="#f2b6c4"
+              stroke="#6d4747"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+
+            <!-- Round ivory-white face -->
+            <ellipse
+              cx="90"
+              cy="85"
+              rx="30"
+              ry="26"
+              fill="#fffaf7"
+              stroke="#6d4747"
+              stroke-width="2.1"
+            />
+
+            <!-- Rosy happy blush cheeks -->
+            <ellipse cx="69" cy="92" rx="7.8" ry="4.6" fill="#f7a8b8" opacity="0.85" />
+            <ellipse cx="111" cy="92" rx="7.8" ry="4.6" fill="#f7a8b8" opacity="0.85" />
+
+            <!-- Joyful curved smiling eyes (^ ^) -->
+            <path
+              d="M71 84 Q77 77 83 84"
+              stroke="#543636"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <path
+              d="M97 84 Q103 77 109 84"
+              stroke="#543636"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              fill="none"
+            />
+
+            <!-- Tiny peach/yellow oval nose -->
+            <ellipse cx="90" cy="89.5" rx="3.2" ry="2.2" fill="#f4c57a" />
+
+            <!-- Happy open smile -->
+            <path
+              d="M84 95 Q90 104 96 95 Z"
+              fill="#ee8da6"
+              stroke="#6d4747"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+
+            <!-- Small cream flower accent near right ear -->
+            <g transform="translate(113, 52)">
+              <circle cx="0" cy="-4.5" r="3" fill="#fff4f6" stroke="#6d4747" stroke-width="1.2" />
+              <circle cx="4.2" cy="-1.2" r="3" fill="#fff4f6" stroke="#6d4747" stroke-width="1.2" />
+              <circle cx="2.6" cy="3.6" r="3" fill="#fff4f6" stroke="#6d4747" stroke-width="1.2" />
+              <circle cx="-2.6" cy="3.6" r="3" fill="#fff4f6" stroke="#6d4747" stroke-width="1.2" />
+              <circle cx="-4.2" cy="-1.2" r="3" fill="#fff4f6" stroke="#6d4747" stroke-width="1.2" />
+              <circle cx="0" cy="0" r="2.6" fill="#f4c57a" />
+            </g>
+          </svg>
+        </div>
+
+        <h2 class="heading">ขอบคุณที่ให้โอกาสนะ ♡</h2>
+
+        <p class="subtitle">
+          ดีใจจังที่พี่มิ๊กเปิดโอกาสให้เด็กคนนี้สักที<br />
+          จากนี้หนูจะตั้งใจทำให้พี่มีรอยยิ้มทุกวันเลย
+        </p>
+
+        <!-- Mini Pastel Pink Invite Highlight Box -->
+        <div class="invite-box">
+          <!-- SVG 3: Mini Invite Box Bunny-Hood Mascot (~86x76) peeking over pink frosting cupcake -->
+          <div class="mascot-mini" aria-hidden="true">
+            <svg viewBox="0 0 92 82" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Mini floating hearts on each side -->
+              <path
+                d="M14 34 C14 31.2 10.6 30.4 9.5 32.5 C8.4 30.4 5 31.2 5 34 C5 37 9.5 39.5 9.5 39.5 C9.5 39.5 14 37 14 34 Z"
+                fill="#f28eab"
+              />
+              <path
+                d="M87 30 C87 27.6 84 26.8 83 28.6 C82 26.8 79 27.6 79 30 C79 32.6 83 34.8 83 34.8 C83 34.8 87 32.6 87 30 Z"
+                fill="#f5a6bd"
+              />
+
+              <!-- Bunny ears peeking up -->
+              <path
+                d="M32 30 C24 14 16 14 18 22 C20 30 26 36 32 38 Z"
+                fill="#f2b6c4"
+                stroke="#6d4747"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path d="M29 30 C24 20 20 20 21 24 C22 28 26 32 29 34 Z" fill="#fff4f6" />
+
+              <path
+                d="M60 30 C68 14 76 14 74 22 C72 30 66 36 60 38 Z"
+                fill="#f2b6c4"
+                stroke="#6d4747"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path d="M63 30 C68 20 72 20 71 24 C70 28 66 32 63 34 Z" fill="#fff4f6" />
+
+              <!-- Head -->
+              <path
+                d="M24 44 C24 26 33 19 46 19 C59 19 68 26 68 44 C68 56 59 64 46 64 C33 64 24 56 24 44 Z"
+                fill="#f2b6c4"
+                stroke="#6d4747"
+                stroke-width="2"
+              />
+              <ellipse cx="46" cy="44" rx="18" ry="15" fill="#fffaf7" stroke="#6d4747" stroke-width="1.8" />
+
+              <!-- Cheeks -->
+              <ellipse cx="34" cy="47" rx="4.2" ry="2.6" fill="#f7a8b8" opacity="0.8" />
+              <ellipse cx="58" cy="47" rx="4.2" ry="2.6" fill="#f7a8b8" opacity="0.8" />
+
+              <!-- Sparkling eyes -->
+              <ellipse cx="39" cy="42" rx="2.7" ry="3.2" fill="#543636" />
+              <circle cx="38" cy="40.8" r="1.1" fill="#ffffff" />
+              <ellipse cx="53" cy="42" rx="2.7" ry="3.2" fill="#543636" />
+              <circle cx="52" cy="40.8" r="1.1" fill="#ffffff" />
+
+              <!-- Tiny nose & smile -->
+              <ellipse cx="46" cy="45.5" rx="2.1" ry="1.5" fill="#f4c57a" />
+              <path d="M43 49 Q46 51.5 49 49" stroke="#6d4747" stroke-width="1.5" stroke-linecap="round" fill="none" />
+
+              <!-- Tiny Cupcake wrapper -->
+              <path d="M31 64 L35 76 L57 76 L61 64 Z" fill="#f4d8c8" stroke="#6d4747" stroke-width="1.8" stroke-linejoin="round" />
+              <line x1="40" y1="66" x2="42" y2="75" stroke="#dfb5a0" stroke-width="1.3" stroke-linecap="round" />
+              <line x1="46" y1="66" x2="46" y2="75" stroke="#dfb5a0" stroke-width="1.3" stroke-linecap="round" />
+              <line x1="52" y1="66" x2="50" y2="75" stroke="#dfb5a0" stroke-width="1.3" stroke-linecap="round" />
+
+              <!-- Soft pink frosting swirl -->
+              <path
+                d="M28 64 C28 57 36 55 46 55 C56 55 64 57 64 64 C64 67 60 68 56 66 C53 68 49 68 46 66 C43 68 39 68 36 66 C32 68 28 67 28 64 Z"
+                fill="#f8b7c9"
+                stroke="#6d4747"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <!-- Tiny paws holding cupcake edge -->
+              <circle cx="32" cy="60" r="4.2" fill="#fffaf7" stroke="#6d4747" stroke-width="1.6" />
+              <circle cx="60" cy="60" r="4.2" fill="#fffaf7" stroke="#6d4747" stroke-width="1.6" />
+              <!-- Cute little strawberry on top -->
+              <path d="M46 50 C43 50 42 54 44 56 C45 57 47 57 48 56 C50 54 49 50 46 50 Z" fill="#ee6c93" stroke="#6d4747" stroke-width="1.4" />
+            </svg>
+          </div>
+
+          <div class="invite-text">
+            <div class="invite-line-1">ขอชวนพี่ไปกินขนมสักมื้อนะ</div>
+            <div class="invite-line-2">หนูเลี้ยงเอง</div>
+          </div>
+        </div>
+
+        <p class="footer-caption">
+          แคปหน้านี้ส่งในแชทให้หนูด้วยนะ<br />
+          หนูจะรอคำตอบพี่อยู่น้า ♡
+        </p>
+      </div>
+    </section>
+
+    <!-- Discreet Reset Link Outside Card -->
+    <button type="button" id="btnReset" class="reset-link" aria-label="ดูอีกครั้ง">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>ดูอีกครั้ง</span>
+    </button>
+  </main>
+
+  <script>
+    (function () {
+      const mainCard = document.getElementById('mainCard');
+      const stateAsk = document.getElementById('stateAsk');
+      const stateSuccess = document.getElementById('stateSuccess');
+      const mascotAsk = document.getElementById('mascotAsk');
+      const buttonArena = document.getElementById('buttonArena');
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const btnReset = document.getElementById('btnReset');
+      const teaserText = document.getElementById('teaserText');
+      const ambientLayer = document.getElementById('ambientLayer');
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const ctx = confettiCanvas.getContext('2d');
+
+      // Exact required teaser messages
+      const teaserMessages = [
+        'อ้าว กดพลาดหรือเปล่าน้า',
+        'กดปุ่มสีชมพูเถอะนะ ♡',
+        'จับไม่ได้หรอก กดปุ่มนี้เถอะนะ',
+        'หนูเขินแล้วน้า กดให้หน่อย~',
+        'เอาใจหนูหน่อยนะ นะ นะ ♡'
+      ];
+
+      let dodgeCount = 0;
+      let isDodging = false;
+      let isSuccess = false;
+      let lastTeaserIndex = -1;
+
+      // 1. Subtle Ambient Floating Pastel Hearts
+      function initAmbientHearts() {
+        const count = 12;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'ambient-heart';
+          el.textContent = i % 2 === 0 ? '♡' : '♥';
+          el.style.left = `${6 + Math.random() * 88}%`;
+          el.style.fontSize = `${12 + Math.random() * 11}px`;
+          el.style.animationDuration = `${14 + Math.random() * 12}s`;
+          el.style.animationDelay = `${-Math.random() * 20}s`;
+          ambientLayer.appendChild(el);
+        }
+      }
+
+      // 2. Cycle teaser message with pop-fade transition
+      function updateTeaser() {
+        let nextIndex = (lastTeaserIndex + 1) % teaserMessages.length;
+        lastTeaserIndex = nextIndex;
+
+        teaserText.classList.remove('visible');
+        setTimeout(() => {
+          teaserText.textContent = teaserMessages[nextIndex];
+          teaserText.classList.add('visible');
+        }, 60);
+      }
+
+      // 3. Trigger cute shy blush wiggle on Ask Mascot SVG
+      function triggerMascotShy() {
+        mascotAsk.classList.remove('is-shy');
+        void mascotAsk.offsetWidth;
+        mascotAsk.classList.add('is-shy');
+      }
+
+      // 4. Runaway Decline Button Logic (AABB collision avoidance, picks farthest valid spot)
+      function moveNoButton(pointerX, pointerY) {
+        dodgeCount += 1;
+
+        const arenaRect = buttonArena.getBoundingClientRect();
+
+        if (!isDodging) {
+          const noRectInit = btnNo.getBoundingClientRect();
+          btnNo.style.left = `${noRectInit.left - arenaRect.left}px`;
+          btnNo.style.top = `${noRectInit.top - arenaRect.top}px`;
+          btnNo.classList.add('is-dodging');
+          isDodging = true;
+        }
+
+        // Gently grow Accept (capped at 1.18x so longer label fits cleanly) and shrink Decline (min 0.84x)
+        const yesScale = Math.min(1 + dodgeCount * 0.045, 1.18);
+        const noScale = Math.max(1 - dodgeCount * 0.035, 0.84);
+
+        btnYes.style.transform = `scale(${yesScale})`;
+        btnNo.style.transform = `scale(${noScale})`;
+
+        // Measure current scaled Accept button bounding box relative to arena
+        const yesRect = btnYes.getBoundingClientRect();
+        const buffer = 14;
+        const yLeft = yesRect.left - arenaRect.left - buffer;
+        const yRight = yesRect.right - arenaRect.left + buffer;
+        const yTop = yesRect.top - arenaRect.top - buffer;
+        const yBottom = yesRect.bottom - arenaRect.top + buffer;
+
+        const pad = 8;
+        const noW = btnNo.offsetWidth * noScale;
+        const noH = btnNo.offsetHeight * noScale;
+        const maxLeft = Math.max(pad, arenaRect.width - noW - pad);
+        const maxTop = Math.max(pad, arenaRect.height - noH - pad);
+
+        // Reference point (pointer or current decline button center)
+        const curRect = btnNo.getBoundingClientRect();
+        const refX = typeof pointerX === 'number'
+          ? pointerX - arenaRect.left
+          : curRect.left - arenaRect.left + curRect.width / 2;
+        const refY = typeof pointerY === 'number'
+          ? pointerY - arenaRect.top
+          : curRect.top - arenaRect.top + curRect.height / 2;
+
+        let bestX = pad;
+        let bestY = pad;
+        let bestDist = -1;
+
+        // Sample up to 40 candidate spots and pick the farthest non-overlapping spot
+        for (let i = 0; i < 40; i++) {
+          const candX = pad + Math.random() * (maxLeft - pad);
+          const candY = pad + Math.random() * (maxTop - pad);
+
+          const overlapsYes =
+            candX < yRight &&
+            candX + noW > yLeft &&
+            candY < yBottom &&
+            candY + noH > yTop;
+
+          if (!overlapsYes) {
+            const cx = candX + noW / 2;
+            const cy = candY + noH / 2;
+            const dist = Math.hypot(cx - refX, cy - refY);
+            if (dist > bestDist) {
+              bestDist = dist;
+              bestX = candX;
+              bestY = candY;
+            }
+          }
+        }
+
+        // Fallback to safest opposite corner if tight viewport
+        if (bestDist < 0) {
+          bestX = refX < arenaRect.width / 2 ? maxLeft : pad;
+          bestY = refY < arenaRect.height / 2 ? maxTop : pad;
+        }
+
+        btnNo.style.left = `${bestX}px`;
+        btnNo.style.top = `${bestY}px`;
+
+        updateTeaser();
+        triggerMascotShy();
+      }
+
+      // Desktop & Touch Dodge Listeners
+      btnNo.addEventListener('mouseenter', (e) => moveNoButton(e.clientX, e.clientY));
+      btnNo.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') {
+          moveNoButton(e.clientX, e.clientY);
+        }
+      });
+      btnNo.addEventListener(
+        'touchstart',
+        (e) => {
+          e.preventDefault();
+          const touch = e.touches && e.touches[0];
+          moveNoButton(touch ? touch.clientX : undefined, touch ? touch.clientY : undefined);
+        },
+        { passive: false }
+      );
+      btnNo.addEventListener('click', (e) => {
+        e.preventDefault();
+        moveNoButton(e.clientX, e.clientY);
+      });
+
+      // 5. Pastel Heart Confetti Canvas System
+      let particles = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+
+      function drawHeart(x, y, size, color, alpha, rotation) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const top = size * 0.3;
+        ctx.moveTo(0, top);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, top);
+        ctx.bezierCurveTo(-size / 2, (size + top) / 2, 0, (size + top) / 1.35, 0, size);
+        ctx.bezierCurveTo(0, (size + top) / 1.35, size / 2, (size + top) / 2, size / 2, top);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, top);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function spawnHeartBurst(originX, originY, count, speedScale = 1) {
+        resizeCanvas();
+        const palette = ['#ee6c93', '#f497b6', '#f7b2c4', '#ffd1de', '#f28482', '#d84370'];
+
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (1.8 + Math.random() * 4.8) * speedScale;
+          particles.push({
+            x: originX + (Math.random() - 0.5) * 26,
+            y: originY + (Math.random() - 0.5) * 20,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.6 * speedScale,
+            gravity: 0.075 + Math.random() * 0.04,
+            size: 10 + Math.random() * 10,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            fade: 0.008 + Math.random() * 0.008,
+            rotation: (Math.random() - 0.5) * 0.8,
+            vRot: (Math.random() - 0.5) * 0.05
+          });
+        }
+
+        if (!rafId) {
+          animateHearts();
+        }
+      }
+
+      function animateHearts() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let hasAlive = false;
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          hasAlive = true;
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rotation += p.vRot;
+          p.alpha = Math.max(0, p.alpha - p.fade);
+
+          drawHeart(p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+        }
+
+        if (hasAlive) {
+          rafId = requestAnimationFrame(animateHearts);
+        } else {
+          rafId = null;
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      // 6. Accept Button -> Success Card + Celebration Burst
+      btnYes.addEventListener('click', () => {
+        if (isSuccess) return;
+        isSuccess = true;
+        spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.44, 52, 1.15);
+
+        stateAsk.classList.add('fade-out');
+        setTimeout(() => {
+          stateAsk.classList.add('hidden');
+          stateAsk.classList.remove('fade-out');
+          stateSuccess.classList.remove('hidden');
+          stateSuccess.classList.add('fade-in');
+        }, 260);
+      });
+
+      // Clicking/tapping anywhere inside the Success Card spawns a gentle heart burst
+      mainCard.addEventListener('click', (e) => {
+        if (!isSuccess) return;
+        spawnHeartBurst(e.clientX, e.clientY, 12, 0.7);
+      });
+
+      // 7. Reset back to initial Ask Card
+      btnReset.addEventListener('click', () => {
+        isSuccess = false;
+        dodgeCount = 0;
+        isDodging = false;
+        lastTeaserIndex = -1;
+
+        mascotAsk.classList.remove('is-shy');
+        btnNo.classList.remove('is-dodging');
+        btnNo.style.left = '';
+        btnNo.style.top = '';
+        btnNo.style.transform = '';
+        btnYes.style.transform = '';
+
+        teaserText.classList.remove('visible');
+        teaserText.textContent = '';
+
+        particles = [];
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+        stateSuccess.classList.add('hidden');
+        stateSuccess.classList.remove('fade-in');
+        stateAsk.classList.remove('hidden');
+        stateAsk.classList.add('fade-in');
+
+        setTimeout(() => {
+          stateAsk.classList.remove('fade-in');
+        }, 480);
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      window.onload = function () {
+        initAmbientHearts();
+        resizeCanvas();
+      };
+    })();
+  </script>
+</body>
+</html>
